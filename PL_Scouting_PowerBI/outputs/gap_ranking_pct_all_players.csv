@@ -1,0 +1,11 @@
+PlayerID,Player Name,Position,RoleGroup,Age,Actual (EUR m),Predicted (EUR m),Gap (EUR m),Percentage Gap (%),Gap / typical error,Signal,Models agreeing (of 6)
+152,Jack Hinshelwood,Attacking Midfielder,Attacking Midfielder,21.0,6.0,31.919455677135296,25.919455677135296,431.99092795225494,1.8526038483174303,Potentially undervalued,6
+321,Pablo,Striker,Striker,22.0,5.0,19.652661346098338,14.652661346098338,293.0532269219667,1.0473050489953057,Potentially undervalued,6
+200,Josh Cullen,Central Midfielder,Central Midfielder,30.0,7.0,23.107958135633623,16.107958135633623,230.1136876519089,1.151322990819424,Potentially undervalued,6
+133,Harrison Armstrong,Defensive Midfielder,Defensive Midfielder,19.0,6.0,18.91897063497002,12.91897063497002,215.31617724950033,0.9233887861217065,Close to model estimate,6
+242,Lucas Pires,Left-Back,Full-Back,25.0,8.0,24.909755180880467,16.909755180880467,211.37193976100582,1.2086317672882214,Potentially undervalued,6
+15,Alexander Isak,Striker,Striker,27.0,100.0,20.361931245558665,-79.63806875444133,-79.63806875444133,-5.692164005480862,Potentially overvalued,6
+110,Estêvão,Right Winger,Winger,19.0,110.0,25.220966614658597,-84.7790333853414,-77.07184853212856,-6.059616585423386,Potentially overvalued,6
+347,Rodri,Defensive Midfielder,Defensive Midfielder,30.0,73.0,18.316845868920165,-54.68315413107983,-74.90843031654771,-3.908501129163002,Potentially overvalued,6
+295,Nathan Aké,Centre-Back,Centre-Back,31.0,15.0,4.1387715041568,-10.8612284958432,-72.408189972288,-0.7763108129853269,Close to model estimate,5
+287,Mohamed Salah,Right Winger,Winger,34.0,39.0,11.808607485031505,-27.191392514968495,-69.72151926915,-1.9435160615189278,Potentially overvalued,5

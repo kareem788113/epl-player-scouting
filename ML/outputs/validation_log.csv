@@ -1,0 +1,69 @@
+check,status,detail
+Row count DimClub,PASS,20 rows (no expectation supplied)
+Row count DimPlayer_EURm,PASS,"expected 417, found 417"
+Row count DimPosition,PASS,10 rows (no expectation supplied)
+Row count Fact_Player,PASS,"expected 417, found 417"
+Row count Fact_GK,PASS,"expected 32, found 32"
+Row count Fact_CB,PASS,"expected 82, found 82"
+Row count Fact_FullBack,PASS,"expected 74, found 74"
+Row count Fact_DM,PASS,"expected 64, found 64"
+Row count Fact_CM,PASS,"expected 18, found 18"
+Row count Fact_AM,PASS,"expected 29, found 29"
+Row count Fact_FullWing,PASS,"expected 67, found 67"
+Row count Fact_Striker,PASS,"expected 51, found 51"
+Role fact tables together cover every player,PASS,"role tables hold 417 rows, DimPlayer_EURm holds 417"
+"Unique, non-null key in DimPlayer_EURm",PASS,0 duplicate and 0 NULL values in PlayerID
+"Unique, non-null key in Fact_Player",PASS,0 duplicate and 0 NULL values in PlayerID
+"Unique, non-null key in Fact_GK",PASS,0 duplicate and 0 NULL values in PlayerID
+"Unique, non-null key in Fact_CB",PASS,0 duplicate and 0 NULL values in PlayerID
+"Unique, non-null key in Fact_FullBack",PASS,0 duplicate and 0 NULL values in PlayerID
+"Unique, non-null key in Fact_DM",PASS,0 duplicate and 0 NULL values in PlayerID
+"Unique, non-null key in Fact_CM",PASS,0 duplicate and 0 NULL values in PlayerID
+"Unique, non-null key in Fact_AM",PASS,0 duplicate and 0 NULL values in PlayerID
+"Unique, non-null key in Fact_FullWing",PASS,0 duplicate and 0 NULL values in PlayerID
+"Unique, non-null key in Fact_Striker",PASS,0 duplicate and 0 NULL values in PlayerID
+No orphan rows in Fact_Player,PASS,0 PlayerIDs not found in DimPlayer_EURm
+No orphan rows in Fact_GK,PASS,0 PlayerIDs not found in DimPlayer_EURm
+No orphan rows in Fact_CB,PASS,0 PlayerIDs not found in DimPlayer_EURm
+No orphan rows in Fact_FullBack,PASS,0 PlayerIDs not found in DimPlayer_EURm
+No orphan rows in Fact_DM,PASS,0 PlayerIDs not found in DimPlayer_EURm
+No orphan rows in Fact_CM,PASS,0 PlayerIDs not found in DimPlayer_EURm
+No orphan rows in Fact_AM,PASS,0 PlayerIDs not found in DimPlayer_EURm
+No orphan rows in Fact_FullWing,PASS,0 PlayerIDs not found in DimPlayer_EURm
+No orphan rows in Fact_Striker,PASS,0 PlayerIDs not found in DimPlayer_EURm
+DimPlayer -> club resolvable,PASS,every club key exists in DimClub
+DimPlayer -> position resolvable,PASS,every position key exists in DimPosition
+Each player appears in exactly one role table,PASS,0 players in several role tables; 0 players in none
+Core fact covers exactly the player dimension,PASS,0 players missing from Fact_Player
+All position labels are known,PASS,"10 labels, all in the approved mapping"
+Position label matches its role fact table,PASS,0 players sit in a role table that does not match their position
+Target is numeric,PASS,dtype float64
+Target has no NULLs,PASS,0 NULL market values
+Target is finite and > 0,PASS,"min 1.00, max 140.00"
+Target looks like EUR millions,PASS,table name carries the unit; value range 1.0-140.0 is plausible for EUR m (the unit itself cannot be proven from data)
+Age is plausible (15-45),PASS,"min 18, max 37"
+Percentage columns are on a 0-100 scale,PASS,22 percentage columns checked; out of range: []
+Duplicate player names,PASS,"names appearing more than once: [] (information only - IDs, not names, define a player)"
+Final dataset row count,PASS,"expected 417, found 417"
+Final dataset: one row per player,PASS,417 unique PlayerIDs in 417 rows
+Final dataset: no duplicated rows,PASS,0 fully identical rows (ignoring PlayerID)
+Final dataset: every player has a role group,PASS,0 players without role
+Final dataset: every player has a position name,PASS,0 missing
+Final dataset: target present for all players,PASS,0 missing
+Final dataset: core facts joined for every player,PASS,0 players with no core statistics at all
+"Feature matrix contains no identifier, name, club or target",PASS,forbidden columns used: []
+No feature name suggests a monetary/target column,PASS,suspicious names: []
+No feature is almost perfectly correlated with the target,PASS,|Spearman| > 0.95: {}
+Position is categorical text,PASS,dtype object
+Engineered feature reproducible: GoalContributions,PASS,"417 players compared, max abs difference 0.00000, 0 stored values without computable inputs, 0 stored NaN where the recomputed value exists"
+Engineered feature reproducible: GPlusAPer90,PASS,"417 players compared, max abs difference 0.00005, 0 stored values without computable inputs, 0 stored NaN where the recomputed value exists"
+Engineered feature reproducible: GoalsAssistsVsXGXA,PASS,"297 players compared, max abs difference 0.00000, 0 stored values without computable inputs, 0 stored NaN where the recomputed value exists"
+Engineered feature reproducible: AttackingContributionsPer90,PASS,"49 players compared, max abs difference 0.00000, 0 stored values without computable inputs, 0 stored NaN where the recomputed value exists"
+Engineered feature reproducible: ShotConversionRate,PASS,"147 players compared, max abs difference 0.00005, 0 stored values without computable inputs, 0 stored NaN where the recomputed value exists"
+Engineered feature reproducible: GKShotsOnTargetFacedPer90,PASS,"32 players compared, max abs difference 0.00000, 0 stored values without computable inputs, 0 stored NaN where the recomputed value exists"
+Engineered feature reproducible: DefensiveActionsPer90,PASS,"155 players compared, max abs difference 0.00000, 0 stored values without computable inputs, 0 stored NaN where the recomputed value exists"
+Engineered feature reproducible: DefensiveActionsPer90,PASS,"82 players compared, max abs difference 0.00000, 0 stored values without computable inputs, 0 stored NaN where the recomputed value exists"
+Engineered feature reproducible: PhysicalOutputScore,PASS,"302 players compared, max abs difference 0.00005, 0 stored values without computable inputs, 0 stored NaN where the recomputed value exists"
+Every performance column is documented,PASS,undocumented columns: []
+Train/test split is disjoint and complete,PASS,train 333 + test 84 = 417 players
+Label-shuffle test: a shuffled target cannot be predicted,PASS,"R2 -0.262, MAE 21.36 vs baseline 18.15"
